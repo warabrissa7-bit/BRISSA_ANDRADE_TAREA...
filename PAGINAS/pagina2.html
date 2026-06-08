@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO 2</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+         body {
+            background-color: #ede1e1;
+            color: #202122;
+            line-height: 1.6;
+        }
+
+        
+        .cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid #91959b;
+        }
+
+        .cabecera__izquierda {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-texto {
+            font-weight: bold;
+            font-size: 22px;
+            color: #6f8b99;
+        }
+
+        
+        .contenedor-principal {
+            display: grid;
+            grid-template-columns: 220px 1fr 200px;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        
+        .barra-lateral {
+            padding-top: 20px;
+        }
+
+        .contenido-lateral h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #0c0d0e;
+            margin-bottom: 8px;
+        }
+
+        .boton-ocultar {
+            font-size: 12px;
+            color: #0645ad;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .menu-navegacion, 
+        .seccion-lateral ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .menu-navegacion li a, 
+        .seccion-lateral ul li a {
+            display: block;
+            padding: 4px 0;
+            text-decoration: none;
+            color: #131415;
+            font-size: 14px;
+        }
+
+        .menu-navegacion li a:hover, 
+        .seccion-lateral ul li a:hover {
+            text-decoration: underline;
+        }
+
+        
+        .contenido-central {
+            padding: 20px;
+        }
+
+        .encabezado-articulo h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+
+        .cuerpo-articulo {
+            background-color:  #ede1e1;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+         .contenedor-figuras {
+            width: 100%;
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+            background-color: #ffffff;
+            margin-top: 20px;
+        }
+
+        .linea-vertical {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 3px;
+            height: 100%;
+            background-color: #000000;
+            z-index: 2;
+        }
+
+        .linea-horizontal {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #000000;
+            z-index: 2;
+        }
+
+        
+        .bandera-vertical {
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            width: 12%;
+            height: 22%;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid black;
+            z-index: 1;
+        }
+        .bv-rojo {
+            height: 33.33%;
+            background-color: #ff0000;
+        }
+        .bv-amarillo {
+            height: 33.33%;
+            background-color: #ffff00;
+        }
+        .bv-verde {
+            height: 33.33%;
+            background-color: #009933;
+        }
+
+       
+        .cuadrado-grande {
+            position: absolute;
+            top: 15%;
+            right: 15%;
+            width: 20%;
+            height: 22%;
+            background-color: #ff7a00;
+            border: 2px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        .cuadrado-mediano {
+            width: 70%;
+            height: 70%;
+            background-color: #0055cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cuadrado-pequeno {
+            width: 50%;
+            height: 50%;
+            background-color: #ffff00;
+        }
+
+        
+        .bandera-horizontal {
+            position: absolute;
+            bottom: 15%;
+            left: 15%;
+            width: 12%;
+            height: 22%;
+            display: flex;
+            border: 2px solid black;
+            z-index: 1;
+        }
+        .bh-rojo {
+            width: 33.33%;
+            background-color: #ff0000;
+        }
+        .bh-amarillo {
+            width: 33.33%;
+            background-color: #ffff00;
+        }
+        .bh-verde {
+            width: 33.33%;
+            background-color: #009933;
+        }
+
+        
+        .circulo-grande {
+            position: absolute;
+            bottom: 15%;
+            right: 15%;
+            width: 20%;
+            height: 22%;
+            border-radius: 50%;
+            background-color: #000000;
+            border: 2px solid black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        .circulo-mediano {
+            width: 70%;
+            height: 70%;
+            border-radius: 50%;
+            background-color: #888888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .circulo-pequeno {
+            width: 50%;
+            height: 50%;
+            border-radius: 50%;
+            background-color: #ffff00;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="cabecera">
+        <div class="cabecera__izquierda">
+            <button class="boton-menu"></button>
+            <div class="logo-wiki">
+                <span class="logo-texto">PAGINA DE: BRISSA WARA ANDRADE SANCHEZ</span>
+            </div>
+        </div>
+    </header>
+
+    
+    <div class="contenedor-principal">
+       
+        <aside class="barra-lateral">
+            <div class="contenido-lateral">
+                <h3>Contenido</h3>
+                <ul class="menu-navegacion">
+                    <li><a href="../index.html">Inicio Proyecto</a></li>
+                    <li><a href="PAGINAS/pagina1.html">Bolivia Mágica - Guía Turística</a></li>
+                    <li><a href="PAGINAS/pagina2.html">CSS</a></li>
+                    <li><a href="PAGINAS/pagina3.html">Formulario</a></li>
+                    <li><a href="PAGINAS/pagina4.html">Conversor de Bases</a></li>
+                    <li><a href="PAGINAS/pagina5.html">Consulta de Clima</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        
+        <main class="contenido-central">
+            <div class="encabezado-articulo">
+                <h1>BIENVENIDOS A MI PAGINA!!</h1>
+                <div class="cuerpo-articulo">
+                    
+                    <div class="contenedor-figuras">
+                        
+                        <div class="linea-vertical"></div>
+                        <div class="linea-horizontal"></div>
+
+                       
+                        <div class="bandera-vertical">
+                            <div class="bv-rojo"></div>
+                            <div class="bv-amarillo"></div>
+                            <div class="bv-verde"></div>
+                        </div>
+
+                        
+                        <div class="cuadrado-grande">
+                            <div class="cuadrado-mediano">
+                                <div class="cuadrado-pequeno"></div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="bandera-horizontal">
+                            <div class="bh-rojo"></div>
+                            <div class="bh-amarillo"></div>
+                            <div class="bh-verde"></div>
+                        </div>
+
+                       
+                        <div class="circulo-grande">
+                            <div class="circulo-mediano">
+                                <div class="circulo-pequeno"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+          <div class="pie-pagina">
+            <footer>Desarrollado por: Brissa Wara Andrade Sanchez - 2026</footer>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fondo: '#F8D2DC', 
+                        boton: '#F48FB1',
+                        resaltado: '#FCE4EC',
+                        texto: '#000000' 
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+        }
+    </style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #7c4d4d;
+            color: #202122;
+            line-height: 1.6;
+        }
+
+        .cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eaecf0;
+        }
+
+        .cabecera__izquierda {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-texto {
+            font-weight: bold;
+            font-size: 22px;
+            color: #6f8b99;
+        }
+
+        .contenedor-principal {
+            display: grid;
+            grid-template-columns: 220px 1fr 200px;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .barra-lateral {
+            padding-top: 20px;
+        }
+
+        .contenido-lateral h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #0c0d0e;
+            margin-bottom: 8px;
+        }
+
+        .boton-ocultar {
+            font-size: 12px;
+            color: #0645ad;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .menu-navegacion, .seccion-lateral ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .menu-navegacion li a, .seccion-lateral ul li a {
+            display: block;
+            padding: 4px 0;
+            text-decoration: none;
+            color: #131415;
+            font-size: 14px;
+        }
+
+        .menu-navegacion li a:hover, .seccion-lateral ul li a:hover {
+            text-decoration: underline;
+        }
+
+        .contenido-central {
+            padding: 20px;
+        }
+
+        .encabezado-articulo h1 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #f0f0f0;
+        }
+
+        .cuerpo-articulo {
+            background-color: #ddc3c3;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .contenedor {
+            max-width: 900px;
+            margin: auto;
+            background: #ddc3c3;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .contenedor h1 {
+            text-align: center;
+        }
+
+        .contenedor h2 {
+            color: #8c9297;
+        }
+
+        .dato-final {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #afc5d7;
+            border-left: 5px solid #8cb3cf;
+            font-style: italic;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #101820;
+            background-color: #ede1e1;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .support-header {
+            background-color: #ede1e1;
+            border-bottom: 1px solid #eaf0f6;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .support-logo {
+            font-size: 18px;
+            font-weight: bold;
+            color: #95a0b3;
+            text-decoration: none;
+        }
+        .support-logo span {
+            color: #101820;
+            font-weight: normal;
+        }
+        .search-bar-container {
+            position: relative;
+        }
+        .search-bar {
+            width: 320px;
+            padding: 8px 16px;
+            border: 1px solid #cbd6e2;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .top-anchor-menu {
+            background-color: #ffffff;
+            border-bottom: 1px solid #cbd6e2;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .top-anchor-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .top-anchor-menu li {
+            margin: 0 15px;
+        }
+        .top-anchor-menu a {
+            display: block;
+            padding: 15px 10px;
+            color: #a4a8ad;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .top-anchor-menu a:hover {
+            color: #8397b7;
+            border-bottom: 3px solid #a6b6cf;
+        }
+
+        .support-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .article-content {
+            width: 100%;
+        }
+        .category-breadcrumb {
+            font-size: 14px;
+            color: #a2b2c0;
+            margin-bottom: 10px;
+        }
+        .category-breadcrumb a {
+            color: #7c98b3;
+            text-decoration: none;
+        }
+        .category-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        h1 {
+            font-size: 34px;
+            font-weight: 700;
+            color: #101820;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .article-summary {
+            font-size: 18px;
+            color: #616569;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #101820;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eaf0f6;
+            padding-bottom: 8px;
+            scroll-margin-top: 60px;
+        }
+        h3 {
+            font-size: 17px;
+            color: #101820;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .support-note {
+            background-color: #f4f7f9;
+            border-left: 4px solid #56647a;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 15px;
+            color: #33475b;
+        }
+        .support-note strong {
+            color: #101820;
+        }
+
+        ol.steps-list, ul.info-list {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        ol.steps-list li, ul.info-list li {
+            margin-bottom: 10px;
+            color: #33475b;
+            font-size: 15px;
+        }
+        ol.steps-list li::marker {
+            font-weight: bold;
+            color: #101820;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #eaf0f6;
+        }
+        th {
+            background-color: #f4f7f9;
+            color: #101820;
+            font-weight: 600;
+        }
+        td {
+            color: #425b76;
+        }
+        tr:hover td {
+            background-color: #fafbfc;
+        }
+
+        .article-feedback {
+            border-top: 1px solid #eaf0f6;
+            margin-top: 50px;
+            padding-top: 30px;
+            text-align: center;
+        }
+        .feedback-buttons button {
+            background: #ffffff;
+            border: 1px solid #cbd6e2;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 14px;
+            color: #425b76;
+        }
+        .feedback-buttons button:hover {
+            background: #f4f7f9;
+            border-color: #116dff;
+            color: #116dff;
+        }
+
+        footer {
+            background-color: #101820;
+            color: #7c98b3;
+            padding: 30px 40px;
+            margin-top: 100px;
+            font-size: 14px;
+            text-align: center;
+        }
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="cabecera">
+        <div class="cabecera__izquierda">
+            <button class="boton-menu">☰</button>
+            <div class="logo-wiki">
+                <span class="logo-texto">PAGINA DE: BRISSA WARA ANDRADE SANCHEZ</span>
+            </div>
+        </div>
+    </header>
+
+    
+    <div class="contenedor-principal">
+        
+        <aside class="barra-lateral">
+            <div class="contenido-lateral">
+                <h3>Contenido</h3>
+               <ul class="menu-navegacion">
+                    <li><a href="../index.html">Inicio Proyecto</a></li>
+                    <li><a href="PAGINAS/pagina1.html">Bolivia Mágica - Guía Turística</a></li>
+                    <li><a href="PAGINAS/pagina2.html">CSS</a></li>
+                    <li><a href="PAGINAS/pagina3.html">Formulario</a></li>
+                    <li><a href="PAGINAS/pagina4.html">Conversor de Bases</a></li>
+                    <li><a href="PAGINAS/pagina5.html">Consulta de Clima</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        
+        <main class="contenido-central">
+            <div class="encabezado-articulo">
+                <h1>BIENVENIDOS A MI PAGINA!!</h1>
+                <div class="cuerpo-articulo">
+
+                    
+                    <div class="w-full max-w-lg mx-auto rounded-2xl shadow-2xl p-6 space-y-6 bg-fondo text-texto mb-8">
+                        <h2 class="text-[clamp(1.8rem,3vw,2.5rem)] font-bold text-center mb-6">CONVERSOR DE BASES</h2>
+
+                       
+                        <div class="space-y-3">
+                            <label class="block text-lg font-semibold">Número</label>
+                            <input 
+                                type="text" 
+                                id="numeroEntrada" 
+                                value="F5E2" 
+                                class="w-full bg-input border-2 border-rose-300 rounded-lg px-4 py-3 text-lg font-mono focus:outline-none focus:ring-2 focus:ring-rose-500"
+                            >
+                        </div>
+
+                        
+                        <div class="space-y-3">
+                            <label class="block text-lg font-semibold">Base del número de entrada</label>
+                            <select 
+                                id="baseEntrada" 
+                                class="w-full bg-input border-2 border-rose-300 rounded-lg px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-rose-500"
+                            >
+                                <script>
+                                    let selectBaseEntrada = document.currentScript.parentElement;
+                                    for (let i = 2; i <= 36; i++) {
+                                        let opcion = document.createElement('option');
+                                        opcion.value = i;
+                                        opcion.textContent = `Base ${i}`;
+                                        if (i === 16) opcion.selected = true;
+                                        selectBaseEntrada.appendChild(opcion);
+                                    }
+                                </script>
+                            </select>
+                        </div>
+
+                        
+                        <div class="bg-input/50 rounded-xl p-4 space-y-4">
+                            <h3 class="text-lg font-bold uppercase tracking-wider">Opciones de salida</h3>
+                            <div class="space-y-3">
+                                <label class="block text-lg font-semibold">Base del número de salida</label>
+                                <select 
+                                    id="baseSalida" 
+                                    class="w-full bg-input border-2 border-rose-300 rounded-lg px-4 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-rose-500"
+                                >
+                                    <script>
+                                        let selectBaseSalida = document.currentScript.parentElement;
+                                        for (let i = 2; i <= 36; i++) {
+                                            let opcion = document.createElement('option');
+                                            opcion.value = i;
+                                            opcion.textContent = `Base ${i}`;
+                                            if (i === 2) opcion.selected = true;
+                                            selectBaseSalida.appendChild(opcion);
+                                        }
+                                    </script>
+                                </select>
+                            </div>
+                        </div>
+
+                       
+                        <div class="bg-input/50 rounded-xl p-4 space-y-3">
+                            <h3 class="text-lg font-bold uppercase tracking-wider">Resultado
+                        
+
+
+                                

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            color: #101820;
+            background-color: #ede1e1;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eaecf0;
+            background-color: #ede1e1;
+        }
+
+        .cabecera__izquierda {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-texto {
+            font-weight: bold;
+            font-size: 22px;
+            color: #6f8b99;
+        }
+
+        .contenedor-principal {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .barra-lateral {
+            padding-top: 20px;
+        }
+
+        .contenido-lateral h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #0c0d0e;
+            margin-bottom: 8px;
+        }
+
+        .menu-navegacion {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .menu-navegacion li a {
+            display: block;
+            padding: 4px 0;
+            text-decoration: none;
+            color: #131415;
+            font-size: 14px;
+        }
+
+        .menu-navegacion li a:hover {
+            text-decoration: underline;
+        }
+
+        /* NUEVO MENÚ SUPERIOR DE ANCLAS */
+        .top-anchor-menu {
+            background-color: #ffffff;
+            border-bottom: 1px solid #cbd6e2;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .top-anchor-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .top-anchor-menu li {
+            margin: 0 15px;
+        }
+        .top-anchor-menu a {
+            display: block;
+            padding: 15px 10px;
+            color: #a4a8ad;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+        .top-anchor-menu a:hover {
+            color: #8397b7;
+            border-bottom: 3px solid #a6b6cf;
+        }
+
+        /* Contenedor principal de ayuda */
+        .support-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .article-content {
+            width: 100%;
+        }
+
+        .category-breadcrumb {
+            font-size: 14px;
+            color: #a2b2c0;
+            margin-bottom: 10px;
+        }
+        .category-breadcrumb a {
+            color: #7c98b3;
+            text-decoration: none;
+        }
+        .category-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 700;
+            color: #101820;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .article-summary {
+            font-size: 18px;
+            color: #616569;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #101820;
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eaf0f6;
+            padding-bottom: 8px;
+            scroll-margin-top: 60px;
+        }
+
+        h3 {
+            font-size: 17px;
+            color: #101820;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+
+        .support-note {
+            background-color: #f4f7f9;
+            border-left: 4px solid #56647a;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+            font-size: 15px;
+            color: #33475b;
+        }
+
+        ol.steps-list, ul.info-list {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        ol.steps-list li, ul.info-list li {
+            margin-bottom: 10px;
+            color: #33475b;
+            font-size: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #eaf0f6;
+        }
+        th {
+            background-color: #f4f7f9;
+            color: #101820;
+            font-weight: 600;
+        }
+        td {
+            color: #425b76;
+        }
+
+        /* ESTILO PARA LAS IMÁGENES IMPLEMENTADAS */
+        .img-destino {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+  
+    <header class="cabecera">
+        <div class="cabecera__izquierda">
+            <button class="boton-menu"></button>
+            <div class="logo-wiki">
+                <span class="logo-texto">PAGINA DE: BRISSA WARA ANDRADE SANCHEZ</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="top-anchor-menu">
+        <ul>
+            <li><a href="#bienvenida">Índice</a></li>
+            <li><a href="#lugares-turisticos">Lugares Turísticos</a></li>
+            <li><a href="#gastronomia">Gastronomía</a></li>
+        </ul>
+    </nav>
+
+    <div class="contenedor-principal">
+        
+        <aside class="barra-lateral">
+            <div class="contenido-lateral">
+                <h3>Contenido</h3>
+                <ul class="menu-navegacion">
+                    <li><a href="../index.html">Inicio Proyecto</a></li>
+                    <li><a href="PAGINAS/pagina1.html">Bolivia Mágica - Guía Turística</a></li>
+                    <li><a href="PAGINAS/pagina2.html">CSS</a></li>
+                    <li><a href="PAGINAS/pagina3.html">Formulario</a></li>
+                    <li><a href="PAGINAS/pagina4.html">Conversor de Bases</a></li>
+                    <li><a href="PAGINAS/pagina5.html">Consulta de Clima</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="support-container">
+            <div class="article-content">
+                <div class="category-breadcrumb">
+                    <a href="#">Inicio</a> › <a href="#">Guías de Destino</a> › Bolivia General
+                </div>
+
+                <h1 id="bienvenida">BIENVENIDOS A MI PAGINA!!</h1>
+                
+                <p class="article-summary">
+                    Bolivia es uno de los países con mayor diversidad natural y cultural de Sudamérica. Desde el impresionante Salar de Uyuni hasta el Lago Titicaca y la selva amazónica del Madidi, el territorio ofrece experiencias únicas para turistas nacionales e internacionales.
+                </p>
+
+                <div class="support-note">
+                    <strong>Nota sobre la geografía:</strong> Su geografía privilegiada abarca desde las cumbres nevadas de los Andes hasta la exuberante vegetación amazónica, pasando por valles interandinos y el altiplano, haciendo de Bolivia un destino verdaderamente extraordinario.
+                </div>
+
+                <h3>Ventajas clave de elegir este destino:</h3>
+                <ul class="info-list">
+                    <li>Diversidad cultural única en la región.</li>
+                    <li>Paisajes naturales completamente exclusivos.</li>
+                    <li>Gastronomía tradicional con identidad propia.</li>
+                    <li>Turismo ecológico regulado y sostenible.</li>
+                    <li>Acceso a múltiples sitios históricos patrimoniales.</li>
+                </ul>
+
+                <div id="lugares-turisticos">
+                    <h2>Configuración del Destino 1: Salar de Uyuni</h2>
+                    <img class="img-destino" src="../IMAGENES/Salar-de-Uyuni-11-1.jpg" alt="Salar de Uyuni">
+                    <p>El Salar de Uyuni es el desierto de sal más grande del mundo y uno de los destinos turísticos más visitados de Bolivia. Ubicado en el departamento de Potosí, a 3.656 metros sobre el nivel del mar, este paisaje cubre más de 10.000 km².</p>
+                    
+                    <h3>Recomendaciones e itinerario de pasos obligatorios:</h3>
+                    <ol class="steps-list">
+                        <li><strong>Temporada del efecto espejo:</strong> Planifica tu visita entre los meses de diciembre y marzo si deseas observar el reflejo del cielo sobre el suelo salino.</li>
+                        <li><strong>Excursión insular:</strong> Organiza un recorrido hacia el interior para visitar la Isla Incahuasi.</li>
+                        <li><strong>Punto arqueológico industrial:</strong> Programa una parada técnica para conocer el Cementerio de Trenes.</li>
+                        <li><strong>Ruta de biodiversidad altiplánica:</strong> Continúa el trayecto hacia las lagunas de colores del circuito.</li>
+                        <li><strong>Equipo de seguridad personal:</strong> Asegúrate de llevar protector solar de alta densidad y gafas de sol adecuadas.</li>
+                    </ol>
+
+                    <h3>Puntos de interés cercanos integrados:</h3>
+                    <ul class="info-list">
+                        <li>Isla Incahuasi</li>
+                        <li>Cementerio de Trenes</li>
+                        <li>Laguna Colorada</li>
+                        <li>Laguna Verde</li>
+                    </ul>
+
+                    <h2>Configuración del Destino 2: Lago Titicaca</h2>
+                    <img class="img-destino" src="../IMAGENES/lago-titicaca.jpg" alt="Lago Titicaca">
+                    <p>Considerado el lago navegable más alto del mundo, el Lago Titicaca se encuentra a 3.812 metros sobre el nivel del mar en la frontera entre Bolivia y Perú. Sus aguas profundas y de un azul intenso albergan una rica historia milenaria.</p>
+
+                    <h3>Atracciones principales disponibles:</h3>
+                    <ul class="info-list">
+                        <li>Isla del Sol e Isla de la Luna.</li>
+                        <li>Santuario de Copacabana.</li>
+                        <li>Paseos organizados en bote tradicional y lanchas.</li>
+                        <li>Yacimientos y sitios arqueológicos preincaicos.</li>
+                        <li>Miradores turísticos panorámicos de libre acceso.</li>
+                    </ul>
+
+                    <h3>Actividades recomendadas por orden de prioridad:</h3>
+                    <ol class="steps-list">
+                        <li>Realizar la navegación turística guiada por el cuerpo de agua principal.</li>
+                        <li>Desembarcar y hacer una visita cultural a la Isla del Sol.</li>
+                        <li>Hacer senderismo de altura por las sendas prehispánicas de la isla.</li>
+                        <li>Tomar fotografía panorámica desde los puntos elevados del sector.</li>
+                    </ol>
+
+                    <h2>Configuración del Destino 3: Parque Nacional Madidi</h2>
+                    <img class="img-destino" src="../IMAGENES/119973535_360023825372837_4717319206067950709_n.jpg" alt="Amazonía Parque Madidi">
+                    <p>Uno de los parques con mayor biodiversidad del planeta, el Parque Nacional Madidi se extiende por el noroeste del departamento de La Paz. Alberga miles de especies de animales y plantas en sus más de 18.000 km² de extensión.</p>
+
+                    <h3>Catálogo de fauna destacada:</h3>
+                    <ul class="info-list">
+                        <li>Grandes felinos: Jaguar (Panthera onca).</li>
+                        <li>Primates: Mono araña.</li>
+                        <li>Aves exóticas: Tucanes y Guacamayos de colores.</li>
+                        <li>Reptiles: Caimanes en cuencas de ríos.</li>
+                    </ul>
+
+                    <h3>Actividades de ecoturismo permitidas:</h3>
+                    <ol class="steps-list">
+                        <li>Observación especializada de aves endémicas y migratorias.</li>
+                        <li>Caminatas ecológicas guiadas dentro de la selva profunda.</li>
+                        <li>Paseos en río y navegación en canoas motorizadas.</li>
+                        <li>Programas integrados de turismo comunitario local.</li>
+                    </ol>
+
+                    <h2>Especificaciones de los Destinos Turísticos Destacados</h2>
+                    <p>A continuación se presenta el cuadro técnico con los datos clave de altitud y categorización geográfica:</p>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Lugar</th>
+                                <th>Departamento</th>
+                                <th>Tipo de Destino</th>
+                                <th>Altitud Promedio</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Salar de Uyuni</strong></td>
+                                <td>Potosí</td>
+                                <td>Natural</td>
+                                <td>3.656 msnm</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lago Titicaca</strong></td>
+                                <td>La Paz</td>
+                                <td>Natural</td>
+                                <td>3.812 msnm</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Madidi</strong></td>
+                                <td>La Paz</td>
+                                <td>Parque Nacional</td>
+                                <td>Variable</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sucre</strong></td>
+                                <td>Chuquisaca</td>
+                                <td>Histórico</td>
+                                <td>2.810 msnm</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Santa Cruz</strong></td>
+                                <td>Santa Cruz</td>
+                                <td>Urbano</td>
+                                <td>416 msnm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="gastronomia">
+                    <h2>Catálogo de Gastronomía Boliviana</h2>
+                    <img class="img-destino" src="../IMAGENES/1725660413168.webp" alt="Gastronomía y comida">
+                    <p>La riqueza cultural de Bolivia también se ve reflejada en sus expresiones culinarias tradicionales:</p>
+                    
+                    <h3>Platos típicos recomendados para el viajero:</h3>
+                    <ul class="info-list">
+                        <li>Salteñas</li>
+                        <li>Pique Macho</li>
+                        <li>Silpancho</li>
+                        <li>Majadito</li>
+                        <li>Chicharrón</li>
+                        <li>Sopa de Maní</li>
+                    </ul>
+
+                    <h3>Distribución de Platos por Región Geográfica:</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Plato Tradicional</th>
+                                <th>Región / Origen</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Silpancho</td>
+                                <td>Cochabamba</td>
+                            </tr>
+                            <tr>
+                                <td>Majadito</td>
+                                <td>Santa Cruz</td>
+                            </tr>
+                            <tr>
+                                <td>Fricasé</td>
+                                <td>La Paz</td>
+                            </tr>
+                            <tr>
+                                <td>Mondongo</td>
+                                <td>Chuquisaca</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>Planificación Avanzada de Viaje</h2>
+                <p>Revisa estas pautas técnicas para garantizar un viaje seguro por el territorio:</p>
+                
+                <ul class="info-list">
+                    <li><strong> Clima y Temporadas:</strong> La temporada seca transcurre de mayo a octubre, recomendada para trekking. La temporada pluvial (noviembre–marzo) es ideal exclusivamente para la experiencia reflectiva en el altiplano.</li>
+                    <li><strong> Conectividad y Transporte:</strong> El país posee terminales aéreas internacionales operativas en La Paz (El Alto), Santa Cruz (Viru Viru) y Cochabamba, enlazadas por servicios terrestres interdepartamentales.</li>
+                    <li><strong>Gestión de Altitud:</strong> La aclimatación gradual es un paso crítico. Se prescribe hidratación constante, reducción del esfuerzo motriz durante las primeras 24 horas y supervisión médica preventiva si padece de afecciones crónicas.</li>
+                </ul>
+                <div class="pie-pagina">
+            <footer>Desarrollado por: Brissa Wara Andrade Sanchez - 2026</footer>
+        </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

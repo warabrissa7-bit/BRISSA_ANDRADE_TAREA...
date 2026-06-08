@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO 2</title>
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ede1e1;
+            color: #202122;
+            line-height: 1.6;
+        }
+
+        
+        .cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+            border-bottom: 1px solid #eaecf0;
+            background-color: #ede1e1;
+        }
+
+        .cabecera__izquierda {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .boton-menu {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .logo-texto {
+            font-weight: bold;
+            font-size: 22px;
+            color: #6f8b99;
+        }
+
+        
+        .contenedor-principal {
+            display: grid;
+            grid-template-columns: 220px 1fr 200px;
+            gap: 20px;
+            padding: 20px;
+            min-height: calc(100vh - 60px);
+        }
+
+        
+        .barra-lateral {
+            padding-top: 20px;
+        }
+
+        .contenido-lateral h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #0c0d0e;
+            margin-bottom: 8px;
+        }
+
+        .boton-ocultar {
+            font-size: 12px;
+            color: #0645ad;
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .menu-navegacion, .seccion-lateral ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .menu-navegacion li a, .seccion-lateral ul li a {
+            display: block;
+            padding: 4px 0;
+            text-decoration: none;
+            color: #131415;
+            font-size: 14px;
+        }
+
+        .menu-navegacion li a:hover, .seccion-lateral ul li a:hover {
+            text-decoration: underline;
+        }
+
+        
+        .contenido-central {
+            padding: 20px;
+            text-align: center;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .contenido-central h1 {
+            margin-bottom: 25px;
+            color: #202122;
+            font-size: 24px;
+        }
+
+        input {
+            padding: 10px 12px;
+            width: 280px;
+            margin-right: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #resultado {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            font-size: 16px;
+            min-height: 60px;
+        }
+
+        /* ===== BARRA LATERAL DERECHA ===== */
+        .barra-lateral.derecha .seccion-lateral {
+            margin-bottom: 30px;
+        }
+
+        
+        .pie-pagina {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            border-top: 1px solid #eaecf0;
+            font-size: 14px;
+            color: #6f8b99;
+        }
+    </style>
+</head>
+<body>
+  
+    
+    <header class="cabecera">
+        <div class="cabecera__izquierda">
+            <button class="boton-menu"></button>
+            <div class="logo-wiki">
+                <span class="logo-texto">PAGINA DE: BRISSA WARA ANDRADE SANCHEZ</span>
+            </div>
+        </div>
+    </header>
+
+    
+    <div class="contenedor-principal">
+
+        
+        <aside class="barra-lateral">
+            <div class="contenido-lateral">
+                <h3>Contenido</h3>
+                
+               <ul class="menu-navegacion">
+                    <li><a href="../index.html">Inicio Proyecto</a></li>
+                    <li><a href="PAGINAS/pagina1.html">Bolivia Mágica - Guía Turística</a></li>
+                    <li><a href="PAGINAS/pagina2.html">CSS</a></li>
+                    <li><a href="PAGINAS/pagina3.html">Formulario</a></li>
+                    <li><a href="PAGINAS/pagina4.html">Conversor de Bases</a></li>
+                    <li><a href="PAGINAS/pagina5.html">Consulta de Clima</a></li>
+                </ul>
+
+                
+            </div>
+        </aside>
+
+        
+        <main class="contenido-central">
+            <h1>CONSULTA EL CLIMA</h1>
+            
+            <input type="text" id="ciudad" placeholder="Escribe el nombre de la ciudad...">
+            <button type="button" onclick="obtenerClima()">Consultar Clima</button>
+
+            
+            <div id="resultado"></div>
+        </main>
+
+        
+
+        
+        <div class="pie-pagina">
+            <footer>Desarrollado por: Brissa Wara Andrade Sanchez - 2026</footer>
+        </div>
+
+    </div>
+
+   
+    <script>
+        async function obtenerClima() {
+            
+            var ciudad = document.getElementById("ciudad").value.trim();
+            var apiKey = "46c1d06738f34032403ee805b23a7c41";
+
+            
+            if (ciudad === "") {
+                document.getElementById("resultado").innerHTML = 
+                    "<span style='color:red; font-weight:bold;'>⚠️ Por favor, escribe el nombre de una ciudad</span>";
+                return;
+            }
+
+            
+            var url = `https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&appid=${apiKey}&units=metric&lang=es`;
+
+            try {
+                
+                var respuesta = await fetch(url);
+                if (!respuesta.ok) {
+                    throw new Error("Ciudad no encontrada o error en la consulta");
+                }
+                var datos = await respuesta.json();
+
+                
+                document.getElementById("resultado").innerHTML = `
+                    <strong>🌤️ Clima en ${ciudad.charAt(0).toUpperCase() + ciudad.slice(1)}:</strong><br><br>
+                    Estado del cielo: ${datos.weather[0].description}<br>
+                    Temperatura actual: ${datos.main.temp} °C<br>
+                    
+                `;
+            }
+            catch (error) {
+                
+                document.getElementById("resultado").innerHTML = 
+                    `<span style='color:red; font-weight:bold;'>❌ ${error.message}</span>`;
+            }
+        }
+    </script>
+
+</body>
+</html>
